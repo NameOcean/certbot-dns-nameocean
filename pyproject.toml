@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certbot-dns-nameocean"
+version = "0.1.0"
+description = "Certbot DNS authenticator for NameOcean DNS"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "NameOcean", email = "support@nameocean.net" }]
+keywords = ["certbot", "letsencrypt", "acme", "dns-01", "nameocean"]
+classifiers = [
+    "Environment :: Plugins",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: Security",
+]
+dependencies = ["certbot>=2.0", "requests>=2.27"]
+
+[project.optional-dependencies]
+dev = ["pytest", "requests_mock"]
+
+[project.entry-points."certbot.plugins"]
+dns-nameocean = "certbot_dns_nameocean.dns_nameocean:Authenticator"
+
+[project.urls]
+Homepage = "https://github.com/NameOcean/certbot-dns-nameocean"
+Documentation = "https://nameocean.net/developers/guides/letsencrypt-dns-01/"
+Issues = "https://github.com/NameOcean/certbot-dns-nameocean/issues"
+
+[tool.setuptools]
+packages = ["certbot_dns_nameocean"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
